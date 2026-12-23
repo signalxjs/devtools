@@ -9,7 +9,8 @@ import { createWebSocketTransport } from '../src/transport-websocket';
 
 type Listener = (event: any) => void;
 
-interface FakeSocket extends WebSocket {
+interface FakeSocket extends Omit<WebSocket, 'readyState'> {
+    readyState: number;
     _listeners: Record<string, Listener[]>;
     _sent: string[];
     _dispatch(type: string, event?: any): void;

@@ -11,6 +11,7 @@
         "resolveJsonModule": true,
         "isolatedModules": true,
         "noEmit": true,
+        "paths": { "@sigx/devtools": ["../devtools/src/index.ts"] },
         "jsx": "react-jsx",
         "jsxImportSource": "sigx",
         "types": ["vite/client"]
