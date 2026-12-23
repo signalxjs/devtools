@@ -10,7 +10,7 @@
  * this to a real provide/inject pair.
  */
 
-import type { Connection } from './state/connection';
+import type { Connection } from './state/connection-types';
 import type { TreeStore } from './state/tree';
 import type { ReactivesStore } from './state/reactives';
 import type { ActivityStore } from './state/activity';

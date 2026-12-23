@@ -11,10 +11,8 @@
         "forceConsistentCasingInFileNames": true
     },
     "include": [
-        "packages/*/src/**/*.ts",
-        "packages/*/src/**/*.tsx",
-        "packages/*/__tests__/**/*.ts",
-        "packages/*/__tests__/**/*.tsx"
+        "packages/devtools/src/**/*.ts",
+        "packages/devtools/__tests__/**/*.ts"
     ],
     "exclude": ["node_modules", "**/dist", "**/dist-panel", "**/dist-server"]
 }

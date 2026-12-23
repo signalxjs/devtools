@@ -21,23 +21,12 @@ import type {
     PanelRequestInput,
     PanelResponse,
 } from '@sigx/devtools';
+import type { Connection, ConnectionStatus } from './connection-types';
 
-export type ConnectionStatus = 'connecting' | 'connected' | 'disconnected';
+export type { Connection, ConnectionStatus };
 
 /** Anything the page can send us back. */
 type Inbound = PageEvent | PanelResponse;
-
-export interface Connection {
-    /** Object signal — read via `.value`, write via assignment. */
-    status: { value: ConnectionStatus };
-    /** Send a request and resolve with the response payload. */
-    request<T = unknown>(req: PanelRequestInput): Promise<T>;
-    /** Subscribe to push-style events from the page. */
-    onEvent(listener: (event: PageEvent) => void): () => void;
-    /** Force a reconnect (used after `disconnected` state, or to retry
-     *  a stuck `connecting`). */
-    reconnect(): void;
-}
 
 const TICK_MS = 1_000;
 /** Must stay under the service worker's 30s idle limit. */

@@ -1,0 +1,43 @@
+name: Release drafter
+
+on:
+  push:
+    branches: [main]
+  # pull_request, not pull_request_target: GitHub blocks the latter by default
+  # in public repos. Forks get a read-only token, so they are skipped below.
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  # Keeps the draft release's notes up to date as PRs land on main.
+  update_release_draft:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - uses: release-drafter/release-drafter@d1a19e60e81a7e650d00a7de9277f87e439117ea # v7.11.0
+        with:
+          config-name: release-drafter.yml
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # v7 split the autolabeler out of the main action — without this job PRs get
+  # no labels, which silently drops the category sections from release notes
+  # and pins the version-resolver to the default patch bump.
+  autolabel:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: release-drafter/release-drafter/autolabeler@d1a19e60e81a7e650d00a7de9277f87e439117ea # v7.11.0
+        with:
+          config-name: release-drafter.yml
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

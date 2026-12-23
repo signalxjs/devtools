@@ -162,9 +162,10 @@ pnpm build
 pnpm test         # vitest run
 pnpm test:watch   
 pnpm test:coverage
-pnpm typecheck    # tsgo --noEmit
+pnpm typecheck    # each package with its own tsconfig
 pnpm lint         # oxlint
 pnpm lint:fix     
+pnpm verify:pack  # pack @sigx/devtools and import it from a scratch app
 ```
 
 To run a package script: `pnpm --filter <package-name> <script>`.

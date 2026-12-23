@@ -19,6 +19,7 @@
         "test": "vitest run",
         "test:watch": "vitest",
         "test:coverage": "vitest run --coverage",
+        "verify:pack": "node scripts/verify-pack.js",
         "typecheck": "tsgo --noEmit && pnpm --filter sigx-devtools-extension run typecheck && pnpm --filter sigx-devtools-inspector run typecheck",
         "lint": "oxlint packages/devtools/src",
         "lint:fix": "oxlint --fix packages/devtools/src",

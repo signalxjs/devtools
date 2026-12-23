@@ -15,17 +15,11 @@ import type {
     PanelRequestInput,
     PanelResponse,
 } from '@sigx/devtools';
+import type { Connection, ConnectionStatus } from '../../extension/src/panel/state/connection-types';
 
-export type ConnectionStatus = 'connecting' | 'connected' | 'disconnected';
+export type { Connection, ConnectionStatus };
 
 type Inbound = PageEvent | PanelResponse;
-
-export interface Connection {
-    status: { value: ConnectionStatus };
-    request<T = unknown>(req: PanelRequestInput): Promise<T>;
-    onEvent(listener: (event: PageEvent) => void): () => void;
-    reconnect(): void;
-}
 
 const TAG = 'SIGX_DEVTOOLS' as const;
 
