@@ -41,6 +41,11 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      # Every core dep must flow through the catalog (one hoisted copy of
+      # @sigx/reactivity). Cheap static check; fails fast before build/test.
+      - name: Verify catalog
+        run: pnpm verify:catalog
+
       - name: Typecheck
         run: pnpm typecheck
 

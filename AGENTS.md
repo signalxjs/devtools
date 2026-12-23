@@ -166,6 +166,8 @@ pnpm typecheck    # each package with its own tsconfig
 pnpm lint         # oxlint
 pnpm lint:fix     
 pnpm verify:pack  # pack @sigx/devtools and import it from a scratch app
+pnpm verify:catalog  # core deps must go through the catalog
+pnpm sync:core    # align the catalog with a new core release
 ```
 
 To run a package script: `pnpm --filter <package-name> <script>`.
