@@ -5,17 +5,14 @@
  * tab's id. The SW routes messages to/from the content script in that
  * tab, which in turn bridges to the page-world @sigx/devtools plugin.
  *
- * MV3 service workers are killed after ~30s idle, dragging the port
- * down with them. We defend in two places:
+ * MV3 service workers are killed after ~30s without traffic, dragging
+ * the port down with them. So the panel:
  *
- *   1. Any inbound message — not just `hello` — flips us to `connected`.
- *      The page-side plugin emits `hello` exactly once at install, so
- *      a panel that attached after the page bootstrapped (or after a
- *      reconnect) never saw it. A simple `get:apps` probe round-trip
- *      is now what confirms liveness.
- *   2. The content script auto-reconnects to the SW on disconnect, so
- *      after a SW death the route from panel → page is restored
- *      without needing the page to emit anything on its own.
+ *   - probes with `get:apps`: every second until something answers, then
+ *     as a heartbeat that keeps the service worker alive;
+ *   - treats any inbound message as proof of liveness. The page plugin
+ *     emits `hello` once, at install, which a later panel never sees;
+ *   - reopens the port by itself if it drops anyway.
  */
 
 import { signal } from '@sigx/reactivity';
@@ -41,6 +38,12 @@ export interface Connection {
      *  a stuck `connecting`). */
     reconnect(): void;
 }
+
+const TICK_MS = 1_000;
+/** Must stay under the service worker's 30s idle limit. */
+const HEARTBEAT_TICKS = 20;
+/** Request ids start at 1, so nothing waits on the probe's answer. */
+const PROBE_ID = 0;
 
 export function createConnection(tabId: number): Connection {
     // Wrap in an object signal so the union type doesn't widen — a
@@ -91,28 +94,32 @@ export function createConnection(tabId: number): Connection {
             if (port !== p) return;
             port = null;
             status.value = 'disconnected';
-            for (const [id, slot] of pending) slot.reject(new Error('disconnected'));
-            pending.clear();
+            rejectPending();
         });
 
-        // Probe the page so we can confirm liveness without waiting for
-        // the page-side plugin to emit something on its own. The page
-        // answers `get:apps` regardless of whether any app has mounted
-        // yet — an empty list is still a valid response.
-        const probeId = nextRequestId++;
-        pending.set(probeId, {
-            resolve: () => { pending.delete(probeId); },
-            reject:  () => { pending.delete(probeId); },
-        });
+        probe();
+    }
+
+    function probe() {
         try {
-            p.postMessage({ t: 'get:apps', id: probeId });
+            port?.postMessage({ t: 'get:apps', id: PROBE_ID });
         } catch {
-            // Port wasn't usable — onDisconnect will fire to reject any
-            // remaining pending entries, but drop ours now so we don't
-            // leak the slot if disconnect somehow never arrives.
-            pending.delete(probeId);
+            // Port wasn't usable — onDisconnect will follow.
         }
     }
+
+    // Reject any outstanding requests so the panel doesn't hang.
+    function rejectPending() {
+        for (const [, slot] of pending) slot.reject(new Error('disconnected'));
+        pending.clear();
+    }
+
+    let ticks = 0;
+    setInterval(() => {
+        ticks++;
+        if (!port) open();
+        else if (status.value !== 'connected' || ticks % HEARTBEAT_TICKS === 0) probe();
+    }, TICK_MS);
 
     open();
 
@@ -148,6 +155,7 @@ export function createConnection(tabId: number): Connection {
             if (port) {
                 try { port.disconnect(); } catch { /* noop */ }
                 port = null;
+                rejectPending();
             }
             open();
         },

@@ -7,13 +7,13 @@
  * panel can talk to directly in MV3, so it acts as the router.
  *
  * Connection lifecycle:
- *   - **First-time**: lazy — we don't open a port until the page emits
- *     a sigx message. Avoids creating ports on every page Chrome loads.
- *   - **After disconnect**: proactive — once a page has proven it uses
- *     SigX, we keep the port alive across SW restarts so the panel can
- *     reach the page even when the page itself is momentarily idle.
- *     Without this, after Chrome killed the SW the panel was stranded
- *     until the user reloaded the page.
+ *   - Lazy: we don't open a port until the page actually emits a sigx
+ *     message. Avoids creating ports on every page Chrome ever loads.
+ *   - On port disconnect (e.g. service worker restarted), we re-open on
+ *     the next outbound message, or when the service worker asks because
+ *     a panel wants to reach this tab. The latter covers an idle page.
+ *     We don't reconnect on our own: that would wake the service worker
+ *     over and over on every SigX tab with no panel open.
  *
  * Note: `window.postMessage` is one of the rare APIs that crosses the
  * page-world ↔ isolated-world boundary in Chrome MV3, so no
@@ -36,55 +36,17 @@ function isEnvelope(value: unknown): value is WireEnvelope {
 }
 
 let port: chrome.runtime.Port | null = null;
-/** Flips true after the first successful connect. Used to gate the
- *  proactive reconnect logic — we don't want to keep a port alive on
- *  every page in the browser, only ones that have shown they use SigX. */
+/** Set once the page has proven it uses SigX. */
 let everConnected = false;
-let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
-let reconnectDelayMs = 250;
-
-function clearReconnect() {
-    if (reconnectTimer !== null) {
-        clearTimeout(reconnectTimer);
-        reconnectTimer = null;
-    }
-}
-
-function scheduleReconnect() {
-    if (reconnectTimer !== null) return;
-    const delay = reconnectDelayMs;
-    reconnectDelayMs = Math.min(reconnectDelayMs * 2, 5_000);
-    reconnectTimer = setTimeout(() => {
-        reconnectTimer = null;
-        try {
-            getPort();
-        } catch {
-            // Extension context invalidated (e.g. on update). Stop
-            // trying — nothing we can do until the page is reloaded.
-        }
-    }, delay);
-}
 
 function getPort(): chrome.runtime.Port {
     if (port) return port;
     const p = chrome.runtime.connect({ name: 'sigx-devtools:content-script' });
     port = p;
     everConnected = true;
-    reconnectDelayMs = 250;
-    clearReconnect();
-
     p.onDisconnect.addListener(() => {
-        // Stale disconnects (port has already been replaced by a newer
-        // connection) shouldn't churn the reconnect timer/backoff.
-        if (port !== p) return;
-        port = null;
-        // Reopen straight away if we've seen SigX on this page. The
-        // panel may be sitting on a disconnected state waiting for
-        // us — without this, it can't recover until the page itself
-        // emits an outbound message.
-        if (everConnected) scheduleReconnect();
+        if (port === p) port = null;
     });
-
     p.onMessage.addListener((msg: unknown) => {
         // From the panel side, headed for the page. Re-wrap and post
         // into the page world.
@@ -93,6 +55,11 @@ function getPort(): chrome.runtime.Port {
     });
     return p;
 }
+
+chrome.runtime.onMessage.addListener((msg: unknown) => {
+    if ((msg as { type?: unknown } | null)?.type !== 'sigx-devtools:reconnect') return;
+    if (everConnected) getPort();
+});
 
 window.addEventListener('message', event => {
     // Only same-window messages — defends against another page somehow
@@ -112,3 +79,5 @@ window.addEventListener('message', event => {
         try { getPort().postMessage(data.msg); } catch { /* give up */ }
     }
 });
+
+export {};

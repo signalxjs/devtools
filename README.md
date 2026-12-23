@@ -12,13 +12,14 @@ Full guides, API reference and live examples → **<https://sigx.dev/devtools/>*
 
 ## What's in this repo
 
-This is a pnpm workspace with three packages:
+This is a pnpm workspace with these packages:
 
 | Package | Purpose |
 |---------|---------|
 | [`@sigx/devtools`](./packages/devtools) | Page-side plugin you install with `app.use(devtools())`. Bridges the runtime hook to a configurable transport. |
 | [`sigx-devtools-extension`](./packages/extension) | Chrome/Edge MV3 DevTools extension. The panel you actually look at when your app runs in a browser. |
 | [`sigx-devtools-inspector`](./packages/inspector) | Standalone HTTP+WebSocket inspector for SignalX apps that don't run in a browser (Lynx native, terminal, Node services). |
+| [`sigx-devtools-example`](./packages/example) | Private example app for trying the panel during development (`pnpm dev:example`). |
 
 The page-side plugin (`@sigx/devtools`) is the same whichever way your app runs — only the transport differs. Use the **extension** for apps in Chrome/Edge, and the **inspector** for Lynx, terminal, or Node hosts.
 
@@ -47,7 +48,7 @@ Then — with the SignalX DevTools browser extension installed — open your bro
 
 ```sh
 pnpm install
-pnpm build      # builds all three packages
+pnpm build      # builds the three devtools packages
 pnpm test       # runs the vitest suite
 ```
 
