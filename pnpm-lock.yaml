@@ -25,10 +25,10 @@ importers:
         version: 6.0.3
       vite:
         specifier: ^8.0.11
-        version: 8.0.12(@types/node@22.19.19)(esbuild@0.28.0)
+        version: 8.0.12(@types/node@26.6.12)(esbuild@0.28.0)
       vitest:
         specifier: ^4.1.5
-        version: 4.1.6(@types/node@22.19.19)(@vitest/coverage-v8@4.1.6)(happy-dom@20.9.0)(vite@8.0.12(@types/node@22.19.19)(esbuild@0.28.0))
+        version: 4.1.6(@types/node@26.6.12)(@vitest/coverage-v8@4.1.6)(happy-dom@20.9.0)(vite@8.0.12(@types/node@26.6.12)(esbuild@0.28.0))
 
   packages/devtools:
     devDependencies:
@@ -40,13 +40,13 @@ importers:
         version: 0.5.0
       '@sigx/vite':
         specifier: ^0.5.0
-        version: 0.5.0(sigx@0.5.0)(vite@8.0.12(@types/node@22.19.19)(esbuild@0.28.0))
+        version: 0.5.0(sigx@0.5.0)(vite@8.0.12(@types/node@26.6.12)(esbuild@0.28.0))
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
       vite:
         specifier: ^8.0.11
-        version: 8.0.12(@types/node@22.19.19)(esbuild@0.28.0)
+        version: 8.0.12(@types/node@26.6.12)(esbuild@0.28.0)
 
   packages/example:
     dependencies:
@@ -59,13 +59,13 @@ importers:
     devDependencies:
       '@sigx/vite':
         specifier: ^0.5.0
-        version: 0.5.0(sigx@0.5.0)(vite@8.0.12(@types/node@22.19.19)(esbuild@0.28.0))
+        version: 0.5.0(sigx@0.5.0)(vite@8.0.12(@types/node@26.6.12)(esbuild@0.28.0))
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
       vite:
         specifier: ^8.0.11
-        version: 8.0.12(@types/node@22.19.19)(esbuild@0.28.0)
+        version: 8.0.12(@types/node@26.6.12)(esbuild@0.28.0)
 
   packages/extension:
     dependencies:
@@ -93,7 +93,7 @@ importers:
         version: 5.9.3
       vite:
         specifier: ^8.0.11
-        version: 8.0.12(@types/node@22.19.19)(esbuild@0.28.0)
+        version: 8.0.12(@types/node@26.6.12)(esbuild@0.28.0)
 
   packages/inspector:
     dependencies:
@@ -114,8 +114,8 @@ importers:
         version: 8.20.1
     devDependencies:
       '@types/node':
-        specifier: ^22.0.0
-        version: 22.19.19
+        specifier: ^26.6.12
+        version: 26.6.12
       '@types/ws':
         specifier: ^8.5.13
         version: 8.18.1
@@ -124,7 +124,7 @@ importers:
         version: 5.9.3
       vite:
         specifier: ^8.0.11
-        version: 8.0.12(@types/node@22.19.19)(esbuild@0.28.0)
+        version: 8.0.12(@types/node@26.6.12)(esbuild@0.28.0)
 
 packages:
 
@@ -599,8 +599,8 @@ packages:
   '@types/har-format@1.2.16':
     resolution: {integrity: sha512-fluxdy7ryD3MV6h8pTfTYpy/xQzCFC7m89nOH9y94cNqJ1mDIDPut7MnRHI3F6qRmh/cT2fUjG1MLdCNb4hE9A==}
 
-  '@types/node@22.19.19':
-    resolution: {integrity: sha512-dyh/xO2Fh5bYrfWaaqGrRQQGkNdmYw6AmaAUvYeUMNTWQtvb796ikLdmTchRmOlOiIJ1TDXfWgVx1QkUlQ6Hew==}
+  '@types/node@26.6.12':
+    resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
   '@types/whatwg-mimetype@3.0.2':
     resolution: {integrity: sha512-c2AKvDT8ToxLIOUlN51gTiHXflsfIFisS4pO7pDPoKouJCESkhZnEy623gwP9laCy5lnLDAw1vAzu2vM2YLOrA==}
@@ -945,8 +945,8 @@ packages:
     engines: {node: '>=14.17'}
     hasBin: true
 
-  undici-types@6.21.0:
-    resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
+  undici-types@8.9.0:
+    resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
   vite@8.0.12:
     resolution: {integrity: sha512-w2dDofOWv2QB09ZITZBsvKTVAlYvPR4IAmrY/v0ir9KvLs0xybR7i48wxhM1/oyBWO34wPns+bPGw5ZrZqDpZg==}
@@ -1301,10 +1301,10 @@ snapshots:
       '@sigx/reactivity': 0.5.0
       '@sigx/runtime-core': 0.5.0
 
-  '@sigx/vite@0.5.0(sigx@0.5.0)(vite@8.0.12(@types/node@22.19.19)(esbuild@0.28.0))':
+  '@sigx/vite@0.5.0(sigx@0.5.0)(vite@8.0.12(@types/node@26.6.12)(esbuild@0.28.0))':
     dependencies:
       sigx: 0.5.0
-      vite: 8.0.12(@types/node@22.19.19)(esbuild@0.28.0)
+      vite: 8.0.12(@types/node@26.6.12)(esbuild@0.28.0)
 
   '@standard-schema/spec@1.1.0': {}
 
@@ -1335,15 +1335,15 @@ snapshots:
 
   '@types/har-format@1.2.16': {}
 
-  '@types/node@22.19.19':
+  '@types/node@26.6.12':
     dependencies:
-      undici-types: 6.21.0
+      undici-types: 8.9.0
 
   '@types/whatwg-mimetype@3.0.2': {}
 
   '@types/ws@8.18.1':
     dependencies:
-      '@types/node': 22.19.19
+      '@types/node': 26.6.12
 
   '@typescript/native-preview-darwin-arm64@7.0.0-dev.20260507.1':
     optional: true
@@ -1388,7 +1388,7 @@ snapshots:
       obug: 2.1.1
       std-env: 4.1.0
       tinyrainbow: 3.1.0
-      vitest: 4.1.6(@types/node@22.19.19)(@vitest/coverage-v8@4.1.6)(happy-dom@20.9.0)(vite@8.0.12(@types/node@22.19.19)(esbuild@0.28.0))
+      vitest: 4.1.6(@types/node@26.6.12)(@vitest/coverage-v8@4.1.6)(happy-dom@20.9.0)(vite@8.0.12(@types/node@26.6.12)(esbuild@0.28.0))
 
   '@vitest/expect@4.1.6':
     dependencies:
@@ -1399,13 +1399,13 @@ snapshots:
       chai: 6.2.2
       tinyrainbow: 3.1.0
 
-  '@vitest/mocker@4.1.6(vite@8.0.12(@types/node@22.19.19)(esbuild@0.28.0))':
+  '@vitest/mocker@4.1.6(vite@8.0.12(@types/node@26.6.12)(esbuild@0.28.0))':
     dependencies:
       '@vitest/spy': 4.1.6
       estree-walker: 3.0.3
       magic-string: 0.30.21
     optionalDependencies:
-      vite: 8.0.12(@types/node@22.19.19)(esbuild@0.28.0)
+      vite: 8.0.12(@types/node@26.6.12)(esbuild@0.28.0)
 
   '@vitest/pretty-format@4.1.6':
     dependencies:
@@ -1493,7 +1493,7 @@ snapshots:
 
   happy-dom@20.9.0:
     dependencies:
-      '@types/node': 22.19.19
+      '@types/node': 26.6.12
       '@types/whatwg-mimetype': 3.0.2
       '@types/ws': 8.18.1
       entities: 7.0.1
@@ -1682,9 +1682,9 @@ snapshots:
 
   typescript@6.0.3: {}
 
-  undici-types@6.21.0: {}
+  undici-types@8.9.0: {}
 
-  vite@8.0.12(@types/node@22.19.19)(esbuild@0.28.0):
+  vite@8.0.12(@types/node@26.6.12)(esbuild@0.28.0):
     dependencies:
       lightningcss: 1.32.0
       picomatch: 4.0.4
@@ -1692,14 +1692,14 @@ snapshots:
       rolldown: 1.0.0
       tinyglobby: 0.2.16
     optionalDependencies:
-      '@types/node': 22.19.19
+      '@types/node': 26.6.12
       esbuild: 0.28.0
       fsevents: 2.3.3
 
-  vitest@4.1.6(@types/node@22.19.19)(@vitest/coverage-v8@4.1.6)(happy-dom@20.9.0)(vite@8.0.12(@types/node@22.19.19)(esbuild@0.28.0)):
+  vitest@4.1.6(@types/node@26.6.12)(@vitest/coverage-v8@4.1.6)(happy-dom@20.9.0)(vite@8.0.12(@types/node@26.6.12)(esbuild@0.28.0)):
     dependencies:
       '@vitest/expect': 4.1.6
-      '@vitest/mocker': 4.1.6(vite@8.0.12(@types/node@22.19.19)(esbuild@0.28.0))
+      '@vitest/mocker': 4.1.6(vite@8.0.12(@types/node@26.6.12)(esbuild@0.28.0))
       '@vitest/pretty-format': 4.1.6
       '@vitest/runner': 4.1.6
       '@vitest/snapshot': 4.1.6
@@ -1716,10 +1716,10 @@ snapshots:
       tinyexec: 1.1.2
       tinyglobby: 0.2.16
       tinyrainbow: 3.1.0
-      vite: 8.0.12(@types/node@22.19.19)(esbuild@0.28.0)
+      vite: 8.0.12(@types/node@26.6.12)(esbuild@0.28.0)
       why-is-node-running: 2.3.0
     optionalDependencies:
-      '@types/node': 22.19.19
+      '@types/node': 26.6.12
       '@vitest/coverage-v8': 4.1.6(vitest@4.1.6)
       happy-dom: 20.9.0
     transitivePeerDependencies:
