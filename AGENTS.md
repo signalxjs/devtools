@@ -174,6 +174,7 @@ To run a package script: `pnpm --filter <package-name> <script>`.
 - `packages/devtools` → `@sigx/devtools` — DevTools client plugin for SignalX — bridges runtime events to inspectors over a transport-agnostic protocol.
 - `packages/extension` → `sigx-devtools-extension` — Chrome DevTools extension for SignalX.
 - `packages/inspector` → `sigx-devtools-inspector` — Standalone HTTP+WS inspector for SignalX apps that don't run in a browser (Lynx, terminal, etc.).
+- `packages/example` → `sigx-devtools-example` — Private SigX app for exercising the panel (`pnpm dev:example`).
 
 ## Parallel work with git worktrees
 

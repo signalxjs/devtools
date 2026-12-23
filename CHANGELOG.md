@@ -12,8 +12,17 @@ All notable changes to packages in this repo are documented here.
   `includeStores` (default `true`), and stores created after the plugin
   installs are observed too. Requires `@sigx/runtime-core` ^0.5.0. (#6)
 
+### Fixed
+
+- `sigx-devtools-extension`: the panel recovers when Chrome stops the MV3
+  service worker, without a page reload. It keeps the worker alive with a
+  heartbeat while open, reconnects by itself, and no longer waits for the
+  page's one-time `hello` before showing **Connected**. (#1)
+
 ### Added
 
+- `packages/example`: a small SigX app for exercising the panel
+  (`pnpm dev:example`). (#1)
 - `store:event` wire event — store custom events (`defineEvents`) are now
   forwarded to the panel. Additive to protocol v1. (#6)
 - Initial extraction from `signalxjs/core` to its own repo.

@@ -9,8 +9,11 @@
  * Connection lifecycle:
  *   - Lazy: we don't open a port until the page actually emits a sigx
  *     message. Avoids creating ports on every page Chrome ever loads.
- *   - On port disconnect (e.g. service worker restarted), we re-open
- *     transparently on the next outbound message.
+ *   - On port disconnect (e.g. service worker restarted), we re-open on
+ *     the next outbound message, or when the service worker asks because
+ *     a panel wants to reach this tab. The latter covers an idle page.
+ *     We don't reconnect on our own: that would wake the service worker
+ *     over and over on every SigX tab with no panel open.
  *
  * Note: `window.postMessage` is one of the rare APIs that crosses the
  * page-world ↔ isolated-world boundary in Chrome MV3, so no
@@ -33,21 +36,30 @@ function isEnvelope(value: unknown): value is WireEnvelope {
 }
 
 let port: chrome.runtime.Port | null = null;
+/** Set once the page has proven it uses SigX. */
+let everConnected = false;
 
 function getPort(): chrome.runtime.Port {
     if (port) return port;
-    port = chrome.runtime.connect({ name: 'sigx-devtools:content-script' });
-    port.onDisconnect.addListener(() => {
-        port = null;
+    const p = chrome.runtime.connect({ name: 'sigx-devtools:content-script' });
+    port = p;
+    everConnected = true;
+    p.onDisconnect.addListener(() => {
+        if (port === p) port = null;
     });
-    port.onMessage.addListener((msg: unknown) => {
+    p.onMessage.addListener((msg: unknown) => {
         // From the panel side, headed for the page. Re-wrap and post
         // into the page world.
         const envelope: WireEnvelope = { __sigx: TAG, dir: 'to-page', msg };
         window.postMessage(envelope, '*');
     });
-    return port;
+    return p;
 }
+
+chrome.runtime.onMessage.addListener((msg: unknown) => {
+    if ((msg as { type?: unknown } | null)?.type !== 'sigx-devtools:reconnect') return;
+    if (everConnected) getPort();
+});
 
 window.addEventListener('message', event => {
     // Only same-window messages — defends against another page somehow
@@ -67,3 +79,5 @@ window.addEventListener('message', event => {
         try { getPort().postMessage(data.msg); } catch { /* give up */ }
     }
 });
+
+export {};

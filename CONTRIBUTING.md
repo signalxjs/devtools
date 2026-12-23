@@ -17,6 +17,7 @@ Requires Node 20.19+ or 22.12+ and pnpm 10+.
 - `packages/devtools` — page-side plugin (`@sigx/devtools`)
 - `packages/extension` — Chrome/Edge MV3 DevTools extension
 - `packages/inspector` — Node CLI + standalone panel for non-browser hosts
+- `packages/example` — private SigX app for trying the panel (`pnpm dev:example`)
 
 The extension and inspector both import panel UI components from `packages/extension/src/panel/` — only the connection layer differs between them.
 
@@ -42,7 +43,7 @@ pnpm test:watch     # watch mode
 pnpm test:coverage  # with v8 coverage
 ```
 
-Tests live in `packages/devtools/__tests__/`. The other two packages don't have unit tests today — they're tested manually against the SignalX example apps.
+Tests live in `packages/devtools/__tests__/` and `packages/extension/__tests__/` (connection lifecycle, with a fake `chrome`). The inspector has no unit tests. Try UI changes against `pnpm dev:example`.
 
 ## Commits
 

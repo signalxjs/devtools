@@ -11,8 +11,8 @@
  *                                        include the inspected tab.
  *
  * Service workers can be terminated by Chrome at any time. We don't
- * persist anything across restarts: ports re-open lazily, and the
- * `@sigx/devtools` plugin buffers events on the page side, so a
+ * persist anything across restarts: the panel reconnects by itself,
+ * content-script ports re-open lazily or on request (see below), and a
  * restart looks like a brief disconnect.
  */
 
@@ -70,7 +70,15 @@ chrome.runtime.onConnect.addListener(port => {
         state.panel = port;
 
         port.onMessage.addListener(msg => {
-            state.contentScript?.postMessage(msg);
+            if (state.contentScript) {
+                state.contentScript.postMessage(msg);
+                return;
+            }
+            // The content script's port died with an earlier service
+            // worker. Ask it to reconnect; this message is dropped and
+            // the panel's next probe gets through. Rejects on tabs with
+            // no content script, which is fine.
+            chrome.tabs.sendMessage(tabId, { type: 'sigx-devtools:reconnect' }).catch(() => {});
         });
         port.onDisconnect.addListener(() => {
             if (state.panel === port) state.panel = undefined;
@@ -88,3 +96,5 @@ chrome.runtime.onConnect.addListener(port => {
 chrome.tabs.onRemoved.addListener(tabId => {
     tabs.delete(tabId);
 });
+
+export {};
