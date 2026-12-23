@@ -3,12 +3,14 @@
     "version": "0.0.1",
     "private": true,
     "packageManager": "pnpm@10.33.4",
-    "description": "SignalX DevTools — page-side plugin, Chrome extension, standalone inspector",
+    "description": "SignalX DevTools \u2014 page-side plugin, Chrome extension, standalone inspector",
     "type": "module",
     "workspaces": [
         "packages/*"
     ],
     "scripts": {
+        "sync:core": "node scripts/sync-core.mjs",
+        "verify:catalog": "node scripts/check-catalog.mjs",
         "wt": "node scripts/worktree.mjs",
         "build": "pnpm --filter @sigx/devtools run build && pnpm --filter sigx-devtools-extension run build && pnpm --filter sigx-devtools-inspector run build",
         "build:plugin": "pnpm --filter @sigx/devtools run build",
@@ -20,7 +22,7 @@
         "test:watch": "vitest",
         "test:coverage": "vitest run --coverage",
         "verify:pack": "node scripts/verify-pack.js",
-        "typecheck": "tsgo --noEmit && pnpm --filter sigx-devtools-extension run typecheck && pnpm --filter sigx-devtools-inspector run typecheck",
+        "typecheck": "tsc --noEmit && pnpm --filter sigx-devtools-extension run typecheck && pnpm --filter sigx-devtools-inspector run typecheck",
         "lint": "oxlint packages/devtools/src",
         "lint:fix": "oxlint --fix packages/devtools/src",
         "publish:dry": "node scripts/publish.js --dry-run",
@@ -33,13 +35,12 @@
         "clean": "node -e \"const fs=require('fs'),p=require('path');const rm=x=>fs.rmSync(x,{recursive:true,force:true});for(const d of fs.readdirSync('packages')){rm(p.join('packages',d,'dist'));rm(p.join('packages',d,'dist-panel'));rm(p.join('packages',d,'dist-server'));rm(p.join('packages',d,'node_modules'));}rm('node_modules');rm('pnpm-lock.yaml');\""
     },
     "devDependencies": {
-        "@typescript/native-preview": "7.0.0-dev.20260507.1",
-        "@vitest/coverage-v8": "^4.1.5",
-        "happy-dom": "^20.9.0",
-        "oxlint": "^1.63.0",
-        "typescript": "^6.0.3",
-        "vite": "^8.0.11",
-        "vitest": "^4.1.5"
+        "@vitest/coverage-v8": "^4.1.12",
+        "happy-dom": "^20.14.6",
+        "oxlint": "^1.99.0",
+        "typescript": "^7.0.2",
+        "vite": "^8.4.5",
+        "vitest": "^4.1.12"
     },
     "keywords": [
         "SignalX",

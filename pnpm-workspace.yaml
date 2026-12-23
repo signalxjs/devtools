@@ -3,3 +3,13 @@ packages:
 
 onlyBuiltDependencies:
   - esbuild
+
+# Single source of truth for the SignalX core version this repo builds against
+# (`pnpm sync:core` bumps it). One range for all core packages so pnpm hoists a
+# single copy of @sigx/reactivity, whose reactive state is module-local.
+# Consumed via `"catalog:"` in package.json.
+catalog:
+  "@sigx/reactivity": ^1.0.0
+  "@sigx/runtime-core": ^1.0.0
+  "@sigx/vite": ^1.0.0
+  sigx: ^1.0.0

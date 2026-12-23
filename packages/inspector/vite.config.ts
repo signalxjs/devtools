@@ -13,7 +13,7 @@ export default defineConfig({
         minify: false,
         rollupOptions: {
             input: {
-                panel: resolve(__dirname, 'panel.html'),
+                panel: resolve(import.meta.dirname, 'panel.html'),
             },
         },
     },

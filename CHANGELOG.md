@@ -6,11 +6,14 @@ All notable changes to packages in this repo are documented here.
 
 ### Changed
 
+- **Breaking:** `@sigx/devtools` now requires SignalX 1.0: its peer
+  dependencies are `@sigx/reactivity` and `@sigx/runtime-core` `^1.0.0`.
+- Built with TypeScript 7.
 - `@sigx/devtools`: stores are now discovered automatically through the core
   inspection registry (`@sigx/runtime-core/inspect`, core 0.5.0) instead of
   duck-typing per-store handles — the `stores` option is replaced by
   `includeStores` (default `true`), and stores created after the plugin
-  installs are observed too. Requires `@sigx/runtime-core` ^0.5.0. (#6)
+  installs are observed too. (#6)
 
 ### Fixed
 

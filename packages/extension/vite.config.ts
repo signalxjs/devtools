@@ -34,10 +34,10 @@ export default defineConfig(({ mode }) => ({
         sourcemap: true,
         rollupOptions: {
             input: {
-                panel: resolve(__dirname, 'panel.html'),
-                devtools: resolve(__dirname, 'devtools.html'),
-                'content-script': resolve(__dirname, 'src/content-script/content-script.ts'),
-                'service-worker': resolve(__dirname, 'src/background/service-worker.ts'),
+                panel: resolve(import.meta.dirname, 'panel.html'),
+                devtools: resolve(import.meta.dirname, 'devtools.html'),
+                'content-script': resolve(import.meta.dirname, 'src/content-script/content-script.ts'),
+                'service-worker': resolve(import.meta.dirname, 'src/background/service-worker.ts'),
             },
             output: {
                 // Flat top-level names for the two scripts the manifest
@@ -65,8 +65,8 @@ export default defineConfig(({ mode }) => ({
             // configs, so we mirror the directory explicitly.
             name: 'copy-public',
             closeBundle() {
-                const src = resolve(__dirname, 'public');
-                const dst = resolve(__dirname, 'dist');
+                const src = resolve(import.meta.dirname, 'public');
+                const dst = resolve(import.meta.dirname, 'dist');
                 mkdirSync(dst, { recursive: true });
                 for (const name of readdirSync(src)) {
                     const from = resolve(src, name);

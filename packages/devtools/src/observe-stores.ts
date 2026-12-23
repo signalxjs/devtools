@@ -3,7 +3,7 @@
  * inspection registry (`@sigx/runtime-core/inspect`) and forward
  * store activity to the panel.
  *
- * Stores built on core 0.5.0 register all their topics with meaningful
+ * Stores register all their topics with meaningful
  * namespaces, so devtools no longer needs a per-store handle:
  *
  *   - `${storeId}.state`   — name = state key, payload `{ value, prev }`
