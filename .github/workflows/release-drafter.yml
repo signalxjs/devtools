@@ -3,11 +3,9 @@ name: Release drafter
 on:
   push:
     branches: [main]
-  # pull_request_target (not pull_request) so the token can label PRs from
-  # forks too. Safe ONLY because the autolabel job never checks out or runs PR
-  # code — the drafter config is read from the base branch via the API. Never
-  # add a checkout of PR code to this workflow.
-  pull_request_target:
+  # pull_request, not pull_request_target: GitHub blocks the latter by default
+  # in public repos. Forks get a read-only token, so they are skipped below.
+  pull_request:
     types: [opened, reopened, synchronize, edited]
     branches: [main]
 
@@ -32,7 +30,7 @@ jobs:
   # no labels, which silently drops the category sections from release notes
   # and pins the version-resolver to the default patch bump.
   autolabel:
-    if: github.event_name == 'pull_request_target'
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     permissions:
       contents: read
