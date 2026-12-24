@@ -8,6 +8,10 @@ Full guides, API reference and live examples → **<https://sigx.dev/devtools/>*
 
 ## Install and use
 
+```sh
+pnpm add @sigx/devtools
+```
+
 ```ts
 import { defineApp } from '@sigx/runtime-core';
 import { devtools } from '@sigx/devtools';

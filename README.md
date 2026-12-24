@@ -23,6 +23,14 @@ This is a pnpm workspace with these packages:
 
 The page-side plugin (`@sigx/devtools`) is the same whichever way your app runs — only the transport differs. Use the **extension** for apps in Chrome/Edge, and the **inspector** for Lynx, terminal, or Node hosts.
 
+## Install
+
+```sh
+pnpm add @sigx/devtools
+```
+
+It needs SignalX 1.0 or later. The [browser extension](./packages/extension) and the [inspector](./packages/inspector) are not on npm: build them from this repository.
+
 ## Taste
 
 ```ts
