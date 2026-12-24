@@ -4,6 +4,8 @@ All notable changes to packages in this repo are documented here.
 
 ## [Unreleased]
 
+## [0.0.1] - 2026-12-24
+
 ### Changed
 
 - **Breaking:** `@sigx/devtools` now requires SignalX 1.0: its peer
@@ -33,3 +35,6 @@ All notable changes to packages in this repo are documented here.
 - `sigx-devtools-extension`: Chrome/Edge MV3 extension with component tree, props inspector, per-component reactives view, activity timeline.
 - `sigx-devtools-inspector`: Node CLI + standalone panel for non-browser hosts (Lynx, terminal, Node).
 - Browse signal/computed values via `get:reactive-value`, with auto-refresh on update.
+
+[Unreleased]: https://github.com/signalxjs/devtools/compare/v0.0.1...HEAD
+[0.0.1]: https://github.com/signalxjs/devtools/releases/tag/v0.0.1
