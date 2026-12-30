@@ -39,7 +39,7 @@
         "happy-dom": "^20.14.6",
         "oxlint": "^1.99.0",
         "typescript": "^7.0.2",
-        "vite": "^8.4.5",
+        "vite": "^8.4.6",
         "vitest": "^4.1.12"
     },
     "keywords": [
